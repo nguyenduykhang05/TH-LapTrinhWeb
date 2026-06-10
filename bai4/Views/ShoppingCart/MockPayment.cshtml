@@ -1,0 +1,59 @@
+@model bai4.Models.Order
+
+@{
+    ViewData["Title"] = "Thanh toán VietQR";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-5">
+            <div class="card shadow border-0" style="border-radius: 15px; overflow: hidden;">
+                <div class="card-header bg-success text-white text-center py-3 border-0">
+                    <h5 class="mb-0 fw-bold"><i class="fas fa-qrcode me-2"></i>Thanh toán qua mã VietQR</h5>
+                </div>
+                <div class="card-body p-4 text-center" style="background: linear-gradient(to bottom, #f0fdf4, #ffffff);">
+                    <h6 class="text-muted mb-2">Đơn hàng: #@Model.Id</h6>
+                    <h3 class="text-success fw-bold mb-4">@Model.TotalPrice.ToString("#,##0") VNĐ</h3>
+                    
+                    <div class="p-3 bg-white rounded-3 shadow-sm d-inline-block mb-4 border">
+                        <!-- VietQR Image using VietQR API -->
+                        <img src="https://img.vietqr.io/image/vcb-9889593591-compact2.png?amount=@((int)Model.TotalPrice)&addInfo=Thanh toan don hang @Model.Id&accountName=NGUYEN DUY KHANG" alt="VietQR Code" class="img-fluid" style="max-width: 250px;" />
+                    </div>
+
+                    <div class="text-start bg-light p-3 rounded-3 mb-4 text-dark" style="font-size: 0.95rem;">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Ngân hàng:</span>
+                            <span class="fw-bold">Vietcombank</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Chủ tài khoản:</span>
+                            <span class="fw-bold">NGUYEN DUY KHANG</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Số tài khoản:</span>
+                            <span class="fw-bold text-primary">9889593591</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Nội dung chuyển khoản:</span>
+                            <span class="fw-bold">Thanh toan don hang @Model.Id</span>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning py-2 mb-4" style="font-size: 0.85rem;">
+                        <i class="fas fa-info-circle me-1"></i> Vui lòng giữ nguyên nội dung chuyển khoản để hệ thống tự động xác nhận.
+                    </div>
+
+                    <form asp-action="ProcessMockPayment" method="post">
+                        <input type="hidden" name="orderId" value="@Model.Id" />
+                        <button type="submit" class="btn btn-success btn-lg w-100 fw-bold shadow-sm" style="border-radius: 10px;">
+                            <i class="fas fa-check-circle me-2"></i> Tôi đã chuyển khoản thành công
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <a asp-action="Index" class="text-muted text-decoration-none"><i class="fas fa-arrow-left me-1"></i> Quay lại giỏ hàng</a>
+            </div>
+        </div>
+    </div>
+</div>

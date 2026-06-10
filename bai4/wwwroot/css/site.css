@@ -1,0 +1,167 @@
+/* LuxeStore Premium Minimalist Styles */
+:root {
+  --primary-color: #000000; /* Sleek Black */
+  --primary-hover: #333333;
+  --secondary-color: #f3f4f6; /* Light Gray */
+  --dark-color: #111827; /* Gray 900 */
+  --light-bg: #fdfdfd; /* Off-white */
+  --glass-bg: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #374151; /* Gray 700 */
+  background-color: var(--light-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Enhancements */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--dark-color);
+  letter-spacing: -0.03em;
+}
+.fw-extrabold { font-weight: 800; }
+.text-primary { color: var(--primary-color) !important; }
+.bg-primary { background-color: var(--primary-color) !important; }
+.btn-primary { 
+    background-color: var(--primary-color); 
+    border-color: var(--primary-color); 
+    color: #fff;
+}
+.btn-primary:hover { 
+    background-color: var(--primary-hover); 
+    border-color: var(--primary-hover); 
+    color: #fff;
+    box-shadow: var(--shadow-md);
+}
+
+.text-muted { color: #6b7280 !important; }
+.bg-light-soft { background-color: var(--light-bg); }
+
+/* Glassmorphism Navbar */
+.glassmorphism {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* Navbar Links */
+.nav-link-custom {
+  color: #4b5563 !important; /* Gray 600 */
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+.nav-link-custom:hover {
+  color: var(--primary-color) !important;
+}
+.brand-hover {
+  transition: all 0.3s ease;
+}
+.brand-hover:hover {
+  opacity: 0.7;
+}
+
+/* Card Hover Effects */
+.card-hover-lift {
+  transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border-radius: 12px;
+  border: 1px solid #f3f4f6 !important;
+  background: #ffffff;
+}
+.card-hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg) !important;
+  border-color: transparent !important;
+}
+.card-img-wrapper {
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+}
+.card-img-wrapper img {
+  transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.card-hover-lift:hover .card-img-wrapper img {
+  transform: scale(1.03);
+}
+
+/* Buttons */
+.btn-hover-lift {
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+.btn-hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-cart-hover {
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+.btn-cart-hover:hover {
+  transform: scale(1.05);
+}
+
+/* Dropdown */
+.dropdown-item-custom {
+  border-radius: 6px;
+  margin: 0 8px;
+  width: auto;
+  transition: all 0.2s;
+}
+.dropdown-item-custom:hover {
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+}
+
+/* Features */
+.feature-icon-wrapper {
+  background-color: #f3f4f6;
+  color: #111827;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+/* Footer elements */
+.social-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #1f2937;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.social-icon-btn:hover {
+  background: white;
+  color: black;
+}
+.footer-links a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.footer-links a:hover {
+  color: white;
+}
+
+/* Utilities */
+html { font-size: 14px; }
+@media (min-width: 768px) { html { font-size: 16px; } }
+.btn:focus, .form-control:focus {
+  box-shadow: none;
+  border-color: #d1d5db;
+}

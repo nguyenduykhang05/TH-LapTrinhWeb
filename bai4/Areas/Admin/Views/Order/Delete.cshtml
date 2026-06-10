@@ -1,0 +1,28 @@
+@model bai4.Models.Order
+
+@{
+    ViewData["Title"] = "Xóa Đơn hàng";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-danger text-white py-3">
+                <h5 class="mb-0 fw-bold"><i class="fas fa-exclamation-triangle me-2"></i>Xác nhận xóa Đơn hàng</h5>
+            </div>
+            <div class="card-body">
+                <p class="fs-5 text-center mb-4">Bạn có chắc chắn muốn xóa Đơn hàng <strong>#@Model.Id</strong> của khách hàng <strong>@Model.User?.FullName</strong> không?</p>
+                
+                <div class="alert alert-warning">
+                    <i class="fas fa-info-circle me-2"></i>Hành động này sẽ xóa vĩnh viễn đơn hàng và không thể khôi phục.
+                </div>
+
+                <form asp-action="Delete" class="text-center mt-4">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger btn-lg me-3"><i class="fas fa-trash me-2"></i>Xóa vĩnh viễn</button>
+                    <a asp-action="Index" class="btn btn-secondary btn-lg">Hủy bỏ</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

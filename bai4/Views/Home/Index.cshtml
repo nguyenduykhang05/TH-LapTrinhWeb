@@ -1,0 +1,105 @@
+@model IEnumerable<bai4.Models.Product>
+
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<!-- Hero Section -->
+<div class="row align-items-center mb-5 bg-white rounded-5 shadow-sm overflow-hidden" style="min-height: 400px;">
+    <div class="col-md-6 p-5">
+        <span class="badge bg-primary text-white rounded-pill px-3 py-2 mb-3 fw-bold">Mới Nhất 2026</span>
+        <h1 class="display-4 fw-extrabold text-dark mb-3 lh-sm">Công nghệ đỉnh cao.<br><span class="text-primary">Giá cực tốt.</span></h1>
+        <p class="lead text-muted mb-4 fs-6">Khám phá bộ sưu tập các sản phẩm công nghệ tiên tiến nhất. Nâng tầm cuộc sống của bạn với LuxeStore ngay hôm nay.</p>
+        <a href="#products" class="btn btn-primary btn-lg rounded-pill px-5 fw-bold shadow-sm btn-hover-lift">
+            Khám phá ngay <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+    </div>
+    <div class="col-md-6 p-0 d-none d-md-block h-100">
+        <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tech Banner" class="img-fluid h-100 w-100 object-fit-cover" style="clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);">
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="row text-center mb-5 g-4 mt-2">
+    <div class="col-md-4">
+        <div class="p-4 bg-white shadow-sm h-100 card-hover-lift">
+            <div class="feature-icon-wrapper">
+                <i class="fas fa-truck-fast fs-3 text-dark"></i>
+            </div>
+            <h5 class="fw-bold">Giao hàng hỏa tốc</h5>
+            <p class="text-muted small mb-0">Miễn phí giao hàng toàn quốc cho mọi đơn hàng từ 5 triệu.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="p-4 bg-white shadow-sm h-100 card-hover-lift">
+            <div class="feature-icon-wrapper">
+                <i class="fas fa-shield-halved fs-3 text-dark"></i>
+            </div>
+            <h5 class="fw-bold">Bảo hành VIP 12 tháng</h5>
+            <p class="text-muted small mb-0">Lỗi là đổi mới trong 30 ngày. An tâm tuyệt đối khi mua sắm.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="p-4 bg-white shadow-sm h-100 card-hover-lift">
+            <div class="feature-icon-wrapper">
+                <i class="fas fa-headset fs-3 text-dark"></i>
+            </div>
+            <h5 class="fw-bold">Hỗ trợ 24/7</h5>
+            <p class="text-muted small mb-0">Đội ngũ chuyên gia luôn sẵn sàng giải đáp mọi thắc mắc của bạn.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Products Section -->
+<div class="text-center mb-5" id="products">
+    <h2 class="fw-extrabold text-dark mb-2">Sản Phẩm Nổi Bật</h2>
+    <p class="text-muted mx-auto" style="max-width: 600px;">Những thiết bị được săn đón nhiều nhất trong tuần qua.</p>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-5">
+    @foreach (var item in Model)
+    {
+        <div class="col">
+            <div class="card h-100 card-hover-lift bg-white">
+                <div class="card-img-wrapper position-relative bg-light pt-4 pb-2" style="height: 220px; display: flex; align-items: center; justify-content: center;">
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl" class="card-img-top object-fit-contain p-3" style="max-height: 100%; width: auto;" alt="@item.Name">
+                    }
+                    else
+                    {
+                        <img src="https://via.placeholder.com/300x200?text=No+Image" class="card-img-top object-fit-contain" alt="No image available">
+                    }
+                    <div class="position-absolute top-0 end-0 p-3">
+                        <button class="btn btn-light rounded-circle shadow-sm text-muted btn-hover-lift" style="width: 35px; height: 35px; padding: 0;">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body d-flex flex-column p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="card-title fw-bold text-dark mb-0 text-truncate" title="@item.Name">@item.Name</h5>
+                        <span class="badge bg-light text-dark border"><i class="fas fa-star text-warning me-1"></i>4.9</span>
+                    </div>
+                    <p class="card-text text-muted small flex-grow-1" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                        @item.Description
+                    </p>
+                    <div class="mt-3 d-flex justify-content-between align-items-center">
+                        <span class="text-primary fw-extrabold fs-5">@item.Price.ToString("N0") <small class="fw-bold fs-6">VNĐ</small></span>
+                        <a asp-controller="ShoppingCart" asp-action="AddToCart" asp-route-productId="@item.Id" 
+                           class="btn btn-primary rounded-circle btn-hover-lift d-flex align-items-center justify-content-center shadow-sm" style="width:40px; height:40px;">
+                            <i class="fas fa-plus"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Call to Action -->
+<div class="bg-dark text-white rounded-4 p-5 text-center shadow-lg mb-5" style="background: linear-gradient(135deg, #111827 0%, #374151 100%);">
+    <h2 class="fw-extrabold mb-3">Bạn đã sẵn sàng nâng cấp?</h2>
+    <p class="lead mb-4 text-white-50">Đăng ký thành viên ngay hôm nay để nhận voucher giảm giá 1.000.000 VNĐ cho đơn hàng đầu tiên.</p>
+    <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-light text-dark btn-lg rounded-pill px-5 fw-bold btn-hover-lift">Đăng ký ngay</a>
+</div>

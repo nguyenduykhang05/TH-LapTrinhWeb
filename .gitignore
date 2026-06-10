@@ -1,0 +1,6 @@
+superpowers_skill/
+.vs/
+bai4/bin/
+bai4/obj/
+*.txt
+read_docx.py

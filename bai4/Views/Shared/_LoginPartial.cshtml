@@ -1,0 +1,43 @@
+@using Microsoft.AspNetCore.Identity
+@using bai4.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav align-items-center">
+@if (SignInManager.IsSignedIn(User))
+{
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle px-3 text-dark fw-bold" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="https://ui-avatars.com/api/?name=@UserManager.GetUserName(User)&background=6366f1&color=fff&rounded=true&size=32" alt="Avatar" class="me-2 shadow-sm rounded-circle" style="width:32px; height:32px;" />
+            Xin chào, @UserManager.GetUserName(User)?.Split('@')[0]
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 mt-2" aria-labelledby="userDropdown">
+            @if(User.IsInRole(SD.Role_Admin))
+            {
+                <li><h6 class="dropdown-header text-primary fw-bold"><i class="fas fa-shield-alt me-2"></i>Khu vực Quản trị</h6></li>
+                <li><a class="dropdown-item py-2 dropdown-item-custom" asp-area="Admin" asp-controller="Categories" asp-action="Index"><i class="fas fa-tags me-2 text-secondary"></i>Quản lý Danh mục</a></li>
+                <li><a class="dropdown-item py-2 dropdown-item-custom" asp-area="Admin" asp-controller="Product" asp-action="Index"><i class="fas fa-box-open me-2 text-secondary"></i>Quản lý Sản phẩm</a></li>
+                <li><a class="dropdown-item py-2 dropdown-item-custom" asp-area="Admin" asp-controller="Order" asp-action="Index"><i class="fas fa-shopping-cart me-2 text-secondary"></i>Quản lý Đơn hàng</a></li>
+                <li><hr class="dropdown-divider opacity-10"></li>
+            }
+            <li><h6 class="dropdown-header text-muted fw-bold">Tài khoản của tôi</h6></li>
+            <li><a class="dropdown-item py-2 dropdown-item-custom" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage"><i class="fas fa-cog me-2 text-secondary"></i>Cài đặt tài khoản</a></li>
+            <li><hr class="dropdown-divider opacity-10"></li>
+            <li>
+                <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                    <button type="submit" class="dropdown-item py-2 text-danger dropdown-item-custom fw-bold"><i class="fas fa-sign-out-alt me-2"></i>Đăng xuất</button>
+                </form>
+            </li>
+        </ul>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="nav-link px-3 fw-medium" asp-area="Identity" asp-page="/Account/Register">Đăng ký</a>
+    </li>
+    <li class="nav-item">
+        <a class="btn btn-primary ms-2 px-4 rounded-pill shadow-sm fw-bold btn-hover-lift" asp-area="Identity" asp-page="/Account/Login">Đăng nhập</a>
+    </li>
+}
+</ul>

@@ -1,0 +1,61 @@
+@model bai4.Models.Order
+
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h3 class="fw-bold mb-0 text-primary"><i class="fas fa-credit-card me-2"></i>Thông tin đặt hàng</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Checkout" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="ShippingAddress" class="form-label fw-bold">Địa chỉ giao hàng <span class="text-danger">*</span></label>
+                            <input asp-for="ShippingAddress" class="form-control form-control-lg" placeholder="Nhập địa chỉ nhận hàng chi tiết..." required />
+                            <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Notes" class="form-label fw-bold">Ghi chú đơn hàng (Tùy chọn)</label>
+                            <textarea asp-for="Notes" class="form-control" rows="4" placeholder="Ghi chú về thời gian giao hàng, hướng dẫn chỉ đường..."></textarea>
+                            <span asp-validation-for="Notes" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Phương thức thanh toán <span class="text-danger">*</span></label>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="PaymentMethod" id="paymentCOD" value="COD" checked>
+                                <label class="form-check-label" for="paymentCOD">
+                                    <i class="fas fa-money-bill-wave text-success me-2"></i>Thanh toán khi nhận hàng (COD)
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="PaymentMethod" id="paymentOnline" value="Online">
+                                <label class="form-check-label" for="paymentOnline">
+                                    <i class="fas fa-credit-card text-primary me-2"></i>Thanh toán Online (Thẻ tín dụng/Ví điện tử)
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-5 pt-3 border-top">
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg"><i class="fas fa-arrow-left me-2"></i>Quay lại giỏ hàng</a>
+                            <button type="submit" class="btn btn-success btn-lg fw-bold shadow-sm">
+                                Xác nhận đặt hàng <i class="fas fa-check-circle ms-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

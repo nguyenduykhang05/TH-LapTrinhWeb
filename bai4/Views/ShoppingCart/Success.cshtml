@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<div class="container my-5 text-center">
+    <div class="py-5">
+        <div class="display-1 text-success mb-4">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h1 class="fw-bold mb-3">Đặt hàng thành công!</h1>
+        <p class="lead text-muted mb-5">Cảm ơn bạn đã mua sắm tại LuxeStore. Đơn hàng của bạn đã được ghi nhận và đang được xử lý. Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất để xác nhận.</p>
+        
+        <div>
+            <a href="/" class="btn btn-primary btn-lg me-3 shadow-sm"><i class="fas fa-store me-2"></i>Tiếp tục mua sắm</a>
+            <a asp-area="Admin" asp-controller="Order" asp-action="Index" class="btn btn-outline-secondary btn-lg"><i class="fas fa-list-alt me-2"></i>Xem lịch sử đơn hàng</a>
+        </div>
+    </div>
+</div>

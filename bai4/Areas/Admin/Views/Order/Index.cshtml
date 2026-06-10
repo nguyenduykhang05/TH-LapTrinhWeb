@@ -1,0 +1,59 @@
+@model IEnumerable<bai4.Models.Order>
+
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+}
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold text-primary"><i class="fas fa-shopping-cart me-2"></i>Danh sách Đơn hàng</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Mã ĐH</th>
+                        <th>Khách hàng</th>
+                        <th>Ngày đặt</th>
+                        <th>Phương thức</th>
+                        <th>Trạng thái</th>
+                        <th>Tổng tiền</th>
+                        <th class="text-end pe-4">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model) {
+                        <tr>
+                            <td class="ps-4 fw-bold">#@item.Id</td>
+                            <td>@item.User?.FullName<br><small class="text-muted">@item.User?.Email</small></td>
+                            <td>@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                @if(item.PaymentMethod == "Online") { <span class="badge bg-primary">Online</span> } else { <span class="badge bg-secondary">COD</span> }
+                            </td>
+                            <td>
+                                @if(item.PaymentStatus == "Đã thanh toán") {
+                                    <span class="badge bg-success">Đã thanh toán</span>
+                                } else {
+                                    <span class="badge bg-warning text-dark">Chờ xử lý</span>
+                                }
+                            </td>
+                            <td class="text-danger fw-bold">@item.TotalPrice.ToString("N0") VNĐ</td>
+                            <td class="text-end pe-4">
+                                @if(item.PaymentStatus != "Đã thanh toán") {
+                                    <form asp-action="UpdatePaymentStatus" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <input type="hidden" name="status" value="Đã thanh toán" />
+                                        <button type="submit" class="btn btn-sm btn-success text-white" title="Đánh dấu đã thanh toán"><i class="fas fa-check"></i> Duyệt</button>
+                                    </form>
+                                }
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white"><i class="fas fa-eye"></i></a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

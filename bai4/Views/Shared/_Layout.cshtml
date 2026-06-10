@@ -1,0 +1,140 @@
+@using Microsoft.AspNetCore.Http
+@using bai4.Helpers
+@using bai4.Models
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    var cart = HttpContextAccessor.HttpContext?.Session?.GetObjectFromJson<List<CartItem>>("Cart");
+    int cartCount = cart?.Sum(c => c.Quantity) ?? 0;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - LuxeStore</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/bai4.styles.css" asp-append-version="true" />
+    
+    <!-- Google Fonts: Plus Jakarta Sans for Modern Soft UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light-soft">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light glassmorphism fixed-top py-3 transition-all" id="mainNav">
+            <div class="container">
+                <a class="navbar-brand fw-extrabold text-primary fs-3 brand-hover" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fas fa-shopping-bag me-2 mb-1"></i>LuxeStore<span class="text-secondary">.</span>
+                </a>
+                <button class="navbar-toggler border-0 shadow-none bg-light rounded-circle p-2" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between align-items-center">
+                    <ul class="navbar-nav flex-grow-1 ms-lg-5 fw-semibold gap-2">
+                        <li class="nav-item">
+                            <a class="nav-link px-3 rounded-pill nav-link-custom" asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3 rounded-pill nav-link-custom" asp-area="" asp-controller="Home" asp-action="Index">Sản phẩm</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3 rounded-pill nav-link-custom" asp-area="" asp-controller="Home" asp-action="Privacy">Liên hệ</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center gap-3">
+                        <a class="position-relative text-dark text-decoration-none btn-cart-hover me-2" asp-area="" asp-controller="ShoppingCart" asp-action="Index">
+                            <div class="bg-white rounded-circle shadow-sm d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                                <i class="fas fa-shopping-cart fs-5 text-dark"></i>
+                            </div>
+                            @if(cartCount > 0)
+                            {
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.75rem;">
+                                    @cartCount
+                                    <span class="visually-hidden">sản phẩm trong giỏ</span>
+                                </span>
+                            }
+                        </a>
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container main-content-area flex-grow-1" style="margin-top: 100px;">
+        <main role="main" class="pb-5">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Footer with Soft Wave -->
+    <footer class="bg-dark text-white pt-5 pb-4 mt-auto position-relative" style="border-top-left-radius: 40px; border-top-right-radius: 40px;">
+        <div class="container mt-3">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h4 class="fw-extrabold mb-4 text-white"><i class="fas fa-shopping-bag me-2 text-primary"></i>LuxeStore<span class="text-primary">.</span></h4>
+                    <p class="text-white-50 lh-lg pe-4">Trải nghiệm mua sắm tuyệt đỉnh với giao diện hoàn toàn mới. Mềm mại hơn, mượt mà hơn, chuyên nghiệp hơn.</p>
+                    <div class="mt-4 d-flex gap-3">
+                        <a href="#" class="social-icon-btn"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon-btn"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon-btn"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="fw-bold mb-4 text-white">Khám phá</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-3"><a href="#">Điện thoại cao cấp</a></li>
+                        <li class="mb-3"><a href="#">Laptop doanh nhân</a></li>
+                        <li class="mb-3"><a href="#">Phụ kiện độc quyền</a></li>
+                        <li class="mb-3"><a href="#">Siêu sale tháng 6</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="fw-bold mb-4 text-white">Hỗ trợ</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-3"><a href="#">Theo dõi đơn hàng</a></li>
+                        <li class="mb-3"><a href="#">Chính sách đổi trả 30 ngày</a></li>
+                        <li class="mb-3"><a href="#">Bảo hành VIP</a></li>
+                        <li class="mb-3"><a href="#">Liên hệ CSKH 24/7</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="fw-bold mb-4 text-white">Bản tin LuxeStore</h5>
+                    <p class="text-white-50 mb-4">Đừng bỏ lỡ những deal khủng. Đăng ký ngay để nhận ưu đãi bí mật.</p>
+                    <div class="input-group mb-3 newsletter-form p-1 bg-white rounded-pill">
+                        <input type="email" class="form-control border-0 bg-transparent ps-4 shadow-none" placeholder="Nhập email của bạn..." aria-label="Email">
+                        <button class="btn btn-primary rounded-pill px-4 fw-bold" type="button">Đăng ký</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4 pt-4 border-top border-secondary opacity-50">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-white-50">&copy; 2026 LuxeStore. Tự hào thiết kế bởi Antigravity.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg" alt="Payments" height="25" class="opacity-50 hover-opacity-100 transition-all cursor-pointer">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        // Shrink navbar on scroll for better glassmorphism effect
+        $(window).scroll(function() {
+            if ($(document).scrollTop() > 50) {
+                $('#mainNav').addClass('py-2 shadow-sm').removeClass('py-3');
+            } else {
+                $('#mainNav').addClass('py-3').removeClass('py-2 shadow-sm');
+            }
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
